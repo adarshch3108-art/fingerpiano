@@ -1,0 +1,387 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Themes */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  background: radial-gradient(circle at top, #1a1a2e, #050816 60%, #000000);
+  color: #f8fafc;
+}
+
+body.theme-light {
+  background: radial-gradient(circle at top, #f1f5f9, #e2e8f0 60%, #cbd5f5);
+  color: #0f172a;
+}
+
+/* App layout */
+.app {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  width: 100%;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Glassmorphism base */
+.glass {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(18px);
+}
+
+body.theme-light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(148, 163, 184, 0.4);
+  box-shadow: 0 18px 40px rgba(148, 163, 184, 0.4);
+}
+
+/* Header */
+.app-header {
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+}
+
+.logo-text {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.nav-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #ef4444, #f97316);
+  color: white;
+}
+
+.btn-secondary {
+  background: rgba(148, 163, 184, 0.25);
+  color: inherit;
+}
+
+.btn-accent {
+  background: linear-gradient(to right, #22c55e, #22d3ee);
+  color: white;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.4);
+  background: rgba(96, 165, 250, 0.18);
+}
+
+/* Select (sound pack) */
+.select {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.7);
+  color: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+body.theme-light .select {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Main layout */
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+}
+
+.panel {
+  padding: 1.1rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+.panel-subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Piano */
+.piano {
+  margin-top: 0.4rem;
+  border-radius: 1rem;
+  padding: 0.75rem;
+  background: radial-gradient(circle at top, #1d2a44, #020617);
+  position: relative;
+  overflow: hidden;
+}
+
+body.theme-light .piano {
+  background: radial-gradient(circle at top, #e5e7eb, #c7d2fe);
+}
+
+.piano::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 180deg,
+    rgba(56, 189, 248, 0.2),
+    rgba(59, 130, 246, 0.5),
+    rgba(147, 51, 234, 0.4),
+    rgba(56, 189, 248, 0.2)
+  );
+  opacity: 0.4;
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.piano-keys {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.4rem;
+  z-index: 1;
+}
+
+.key {
+  position: relative;
+  background: linear-gradient(to bottom, #f9fafb, #e5e7eb);
+  border-radius: 0.8rem;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.4rem;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.7);
+  overflow: hidden;
+  transform-origin: bottom center;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+}
+
+body.theme-dark .key {
+  background: linear-gradient(to bottom, #f8fafc, #cbd5f5);
+}
+
+.key::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.key-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.key-active {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 35px rgba(59, 130, 246, 0.7);
+  background: linear-gradient(to bottom, #bfdbfe, #60a5fa);
+}
+
+.key-active::before {
+  opacity: 1;
+}
+
+/* Controls inside piano panel */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control-group label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+#volumeRange {
+  width: 100%;
+  accent-color: #3b82f6;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0.8;
+  user-select: none;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.5);
+}
+
+.chip-active {
+  background: linear-gradient(to right, #3b82f6, #a855f7);
+  color: white;
+  opacity: 1;
+  border-color: transparent;
+}
+
+.hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Recording buttons row */
+.record-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Status bar */
+.status-bar {
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+}
+
+body.theme-light .status-bar {
+  background: rgba(226, 232, 240, 0.9);
+}
+
+/* Camera panel */
+.camera-wrapper {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: radial-gradient(circle at top, #020617, #020617);
+}
+
+.input-video,
+.output-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.input-video {
+  display: none; /* Hidden, we draw on canvas */
+}
+
+.tips {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+
+.tips li + li {
+  margin-top: 0.25rem;
+}
+
+/* Footer */
+.app-footer {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .piano-keys {
+    gap: 0.25rem;
+  }
+
+  .key {
+    height: 130px;
+  }
+}

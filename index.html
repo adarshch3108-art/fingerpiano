@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finger Piano 🎹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MediaPipe scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body class="theme-dark">
+  <div class="app">
+    <header class="app-header glass">
+      <div class="logo">
+        <span class="logo-icon">🎼</span>
+        <span class="logo-text">Finger Piano</span>
+      </div>
+
+      <nav class="nav-controls">
+        <button id="themeToggle" class="btn ghost">Toggle Theme</button>
+        <button id="muteToggle" class="btn ghost">Mute</button>
+        <button id="overlayToggle" class="btn ghost">Hand Overlay: ON</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Left: Piano UI & status -->
+      <section class="panel piano-panel glass">
+        <h2 class="panel-title">Virtual Piano</h2>
+        <p class="panel-subtitle">
+          Move your index finger over the keys area to play notes.
+        </p>
+
+        <div class="piano">
+          <div class="piano-keys">
+            <div class="key" data-note="C4">
+              <span class="key-label">C4</span>
+            </div>
+            <div class="key" data-note="D4">
+              <span class="key-label">D4</span>
+            </div>
+            <div class="key" data-note="E4">
+              <span class="key-label">E4</span>
+            </div>
+            <div class="key" data-note="F4">
+              <span class="key-label">F4</span>
+            </div>
+            <div class="key" data-note="G4">
+              <span class="key-label">G4</span>
+            </div>
+            <div class="key" data-note="A4">
+              <span class="key-label">A4</span>
+            </div>
+            <div class="key" data-note="B4">
+              <span class="key-label">B4</span>
+            </div>
+            <div class="key" data-note="C5">
+              <span class="key-label">C5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label for="volumeRange">Volume</label>
+            <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="0.8" />
+          </div>
+
+          <div class="control-group">
+            <label for="soundPackSelect">Sound Pack (Instrument)</label>
+            <select id="soundPackSelect" class="select">
+              <option value="piano" selected>Piano</option>
+              <option value="synth">Synth</option>
+              <option value="pad">Pad</option>
+              <option value="guitar">Guitar</option>
+            </select>
+            <p class="hint">
+              Try different instruments – switch between Piano, Synth, Pad, and Guitar strings.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label>Mode</label>
+            <div class="chip-row">
+              <span class="chip chip-active" id="modeFinger">Finger Mode</span>
+              <span class="chip" id="modeKeyboard">Keyboard Mode</span>
+            </div>
+            <p class="hint">
+              Keyboard Mode: use keys Z X C V B N M , to play C4–C5. (Supports multiple keys at once!)
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label>Recording</label>
+            <div class="record-row">
+              <button id="recordBtn" class="btn btn-primary">● Record</button>
+              <button id="stopBtn" class="btn btn-secondary">Stop</button>
+              <button id="playBtn" class="btn btn-accent">▶ Replay</button>
+            </div>
+            <p class="hint">
+              Record both finger & keyboard notes, then replay the full performance
+              with the currently selected sound pack.
+            </p>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span id="statusText">Status: Initializing camera…</span>
+          <span id="noteText">Current note: —</span>
+        </div>
+      </section>
+
+      <!-- Right: Camera + overlay -->
+      <section class="panel camera-panel glass">
+        <h2 class="panel-title">Hand Tracking</h2>
+        <p class="panel-subtitle">
+          Allow camera access to enable finger detection.
+        </p>
+
+        <div class="camera-wrapper">
+          <video class="input-video" id="inputVideo" playsinline></video>
+          <canvas class="output-canvas" id="outputCanvas"></canvas>
+        </div>
+
+        <ul class="tips">
+          <li>Show one hand in front of the camera.</li>
+          <li>Point your index finger towards the screen.</li>
+          <li>Move left/right to hit different virtual keys.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Made in VS Code · Webcam + MediaPipe + HTML/CSS/JS</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
